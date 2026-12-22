@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PDFResizer.com</title>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f3f7ff;--sheet:#fff;--ink:#0d2a63;--mute:#52668f;--blue:#1d5cf2;--line:#c9d9fb;color-scheme:light}
+*{box-sizing:border-box;margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.6 Fredoka,system-ui,sans-serif}
+.wrap{width:min(1080px,100% - 32px);margin:auto}
+header{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;padding:20px 0}
+.logo{font:700 24px Fredoka,sans-serif}
+.logo b{display:inline-block;width:18px;height:24px;margin-right:10px;vertical-align:-4px;border:3px solid var(--blue);border-radius:3px;box-shadow:5px 5px 0 #9dbbff}
+.private{color:var(--mute);font-size:14px}
+h1{font:700 clamp(32px,6vw,60px)/1.05 Fredoka,sans-serif;margin:28px 0 8px;letter-spacing:-.02em}
+#desc{color:var(--mute);margin-bottom:24px}
+nav{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:10px}
+nav button{display:grid;justify-items:center;gap:8px;font:600 14px Fredoka,sans-serif;color:var(--ink);background:var(--sheet);border:1px solid var(--line);border-radius:14px;padding:14px 8px;cursor:pointer}
+nav svg{width:28px;height:28px;fill:none;stroke:var(--blue);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+nav button:hover{border-color:var(--blue)}
+nav button[aria-pressed=true]{background:var(--blue);color:#fff;border-color:var(--blue)}
+nav button[aria-pressed=true] svg{stroke:#fff}
+.panel{background:var(--sheet);border-radius:20px;padding:clamp(16px,4vw,40px);margin-bottom:32px}
+#drop{display:block;position:relative;text-align:center;padding:64px 16px;cursor:pointer;border:2px dashed var(--line);border-radius:6px}
+#drop:hover,#drop.over,#drop:focus-within{border-color:var(--blue);background:color-mix(in srgb,var(--blue) 8%,transparent)}
+#drop::before,#drop::after{content:"";position:absolute;width:28px;height:28px;border:solid var(--blue)}
+#drop::before{top:-8px;left:-8px;border-width:3px 0 0 3px}
+#drop::after{bottom:-8px;right:-8px;border-width:0 3px 3px 0}
+#drop strong{display:block;font-size:22px;overflow-wrap:anywhere}
+#file{position:absolute;opacity:0;width:1px;height:1px}
+.row{display:flex;flex-wrap:wrap;gap:12px;align-items:end;margin-top:24px}
+label.opt{display:grid;font-size:14px;font-weight:600}
+input,select{font:inherit;color:var(--ink);background:var(--sheet);border:1px solid var(--line);border-radius:8px;padding:8px 12px}
+#go{margin-left:auto;font:600 16px Fredoka,sans-serif;background:var(--blue);color:#fff;border:0;border-radius:10px;padding:12px 28px;cursor:pointer}
+#go:disabled{opacity:.5;cursor:default}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+#msg{margin-top:12px;min-height:24px}
+footer{color:var(--mute);font-size:14px;padding-bottom:32px}
+
+/* plant corner theme */
+:root{--bg:#f1f5ec;--sheet:#fdfefb;--ink:#24402f;--mute:#5d7563;--blue:#4c8560;--line:#d5e2d0;color-scheme:light}
+.logo b{box-shadow:5px 5px 0 #e8b08a}
+.scene{display:block;width:100%;height:clamp(150px,22vw,230px);margin-top:28px;border-radius:120px 120px 20px 20px;background:#dcead6}
+h1{margin-top:28px}
+nav button{border:1px solid var(--line);border-radius:40px 40px 16px 16px}
+nav button[aria-pressed=true]{background:var(--ink);color:#fdfefb}
+nav button[aria-pressed=true] svg{stroke:#bfe3a8}
+.panel{border-radius:24px;border:1px solid var(--line)}
+#drop{border:2px dashed #b5ccb0;border-radius:16px;background:#f6f9f2}
+#go{background:var(--ink);color:#fff;border-radius:99px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header><div class="logo"><b></b>PDFResizer.com</div><span class="private">Files stay in your browser</span></header>
+<nav id="nav" aria-label="PDF tools"></nav>
+<main>
+<svg class="scene" viewBox="0 0 1080 230" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><circle cx="540" cy="80" r="44" fill="#fbf3c9"/><g transform="translate(250 190)"><path fill="#6a9c70" d="M0 0Q-70 -40 -46 -120Q-4 -60 0 0Q-6 -120 24 -150Q50 -60 0 0Q40 -120 78 -98Q60 -30 0 0"/><path fill="#d98b63" d="M-32 -6h64l-9 46h-46z"/></g><g transform="translate(830 190)"><path fill="#4c8560" d="M0 0Q-70 -47 -46 -140Q-4 -70 0 0Q-6 -140 24 -170Q50 -70 0 0Q40 -140 78 -118Q60 -35 0 0"/><path fill="#d98b63" d="M-32 -6h64l-9 46h-46z"/></g><g transform="translate(920 190)"><path fill="#8fb886" d="M0 0Q-70 -27 -46 -80Q-4 -40 0 0Q-6 -80 24 -110Q50 -40 0 0Q40 -80 78 -58Q60 -20 0 0"/><path fill="#d98b63" d="M-32 -6h64l-9 46h-46z"/></g><path fill="#b98a62" d="M0 228h1080v-6H0z"/><path fill="#fff" d="M470 168h140v58H470z"/><path fill="#e8b08a" d="M640 190h42v36h-42z"/></svg>
+<h1 id="title"></h1>
+<p id="desc"></p>
+<section class="panel">
+<label id="drop"><input id="file" type="file" multiple><strong id="names">Drop, paste or choose files</strong><span id="hint"></span></label>
+<div class="row"><div id="opts" class="row" style="margin:0"></div><button id="go" disabled></button></div>
+<p id="msg" role="status"></p>
+</section>
+</main>
+<footer>Your files are processed on your device and never uploaded.</footer>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js"></script>
+<script>
+const $=id=>document.getElementById(id);
+const pagesBox=(t,v)=>`<label class="opt">${t}<input id="pages" placeholder="${v}"></label>`;
+const sizes={A4:[595,842],A5:[420,595],Letter:[612,792]};
+const sizeBox='<label class="opt">Paper size<select id="size"><option>A4<option>A5<option>Letter</select></label>';
+const T={
+ "Merge PDF":["Combine files in the order you pick them.",""],
+ "Split PDF":["Save selected pages as a new file.",pagesBox("Pages to keep","1-3,5")],
+ "Resize PDF":["Fit every page to a standard paper size.",sizeBox],
+ "Convert PDF":["Turn JPG and PNG images into a PDF.",""],
+ "Crop PDF":["Trim the same margin from every side.",'<label class="opt">Margin (mm)<input id="mm" type="number" value="10" min="0"></label>'],
+ "Rotate PDF":["Turn every page.",'<label class="opt">Turn<select id="deg"><option value="90">Right<option value="270">Left<option value="180">Upside down</select></label>'],
+ "Optimize PDF":["Re-save without quality loss. Savings are often small.",""],
+ "Reorder PDF":["Type the page numbers in their new order.",pagesBox("New order","3,1,2")],
+ "Delete pages":["Remove the pages you don’t need.",pagesBox("Pages to delete","2,4-6")],
+ "N-up":["Place 2 or 4 pages on each sheet.",'<label class="opt">Pages per sheet<select id="n"><option>2<option>4</select></label>'],
+ "Page numbers":["Add a number at the bottom of each page.",""]
+};
+const I={
+"Merge PDF":"M4 4l8 8 8-8M12 12v9",
+"Split PDF":"M12 21v-9L4 4m8 8l8-8M4 9V4h5m6 0h5v5",
+"Resize PDF":"M14 4h6v6M20 4l-7 7M10 20H4v-6M4 20l7-7",
+"Convert PDF":"M4 9h15l-4-4M20 15H5l4 4",
+"Crop PDF":"M7 2v15h15M2 7h15v15",
+"Rotate PDF":"M20 12a8 8 0 1 1-3-6.2M18 2v4h-4",
+"Optimize PDF":"M13 2L4 14h7l-1 8 9-12h-7z",
+"Reorder PDF":"M7 20V4M3 8l4-4 4 4M17 4v16M13 16l4 4 4-4",
+"Delete pages":"M4 7h16M9 7V3h6v4M6 7l1 14h10l1-14M10 11v6M14 11v6",
+"N-up":"M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z",
+"Page numbers":"M10 3L8 21M16 3l-2 18M4 9h17M3 15h17"
+};
+let tool="N-up",files=[];
+function show(name){
+ tool=name;files=[];$("file").value="";
+ const img=name==="Convert PDF";
+ $("file").accept=img?"image/png,image/jpeg":"application/pdf";
+ $("hint").textContent=img?"JPG or PNG":"PDF files";
+ $("title").textContent=name;$("desc").textContent=T[name][0];$("opts").innerHTML=T[name][1];
+ $("go").textContent=name;$("go").disabled=true;$("msg").textContent="";
+ $("names").textContent="Drop, paste or choose files";
+ [...$("nav").children].forEach(b=>b.setAttribute("aria-pressed",b.textContent===name));
+}
+Object.keys(T).forEach(n=>{const b=document.createElement("button");b.innerHTML=`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${I[n]}"/></svg>${n}`;b.onclick=()=>show(n);$("nav").append(b)});
+function pick(list){
+ files=[...list];if(!files.length)return;
+ $("names").textContent=files.map(f=>f.name).join(", ");$("go").disabled=false;$("msg").textContent="";
+}
+$("file").onchange=e=>pick(e.target.files);
+document.onpaste=e=>pick(e.clipboardData.files);
+document.ondragover=e=>{e.preventDefault();$("drop").classList.add("over")};
+document.ondragleave=()=>$("drop").classList.remove("over");
+document.ondrop=e=>{e.preventDefault();$("drop").classList.remove("over");pick(e.dataTransfer.files)};
+function parse(text,total){
+ const out=[];
+ for(const part of text.split(",")){
+  const m=part.trim().match(/^(\d+)(?:\s*-\s*(\d+))?$/);
+  const a=m&&+m[1],b=m&&+(m[2]||m[1]);
+  if(!m||a<1||b<a||b>total)throw Error(`Enter pages between 1 and ${total}, like 1-3,5.`);
+  for(let i=a;i<=b;i++)out.push(i-1);
+ }
+ return out;
+}
+async function run(){
+ const {PDFDocument,StandardFonts,degrees}=PDFLib;
+ let out=await PDFDocument.create();
+ const load=async f=>PDFDocument.load(await f.arrayBuffer());
+ const copy=async(src,ids)=>(await out.copyPages(src,ids)).forEach(p=>out.addPage(p));
+ if(tool==="Merge PDF"){for(const f of files){const s=await load(f);await copy(s,s.getPageIndices())}}
+ else if(tool==="Convert PDF"){
+  for(const f of files){
+   const data=await f.arrayBuffer();
+   const im=f.type==="image/png"?await out.embedPng(data):await out.embedJpg(data);
+   out.addPage([im.width,im.height]).drawImage(im,{x:0,y:0,width:im.width,height:im.height});
+  }
+ }else{
+  const src=await load(files[0]),all=src.getPageIndices();
+  if(["Split PDF","Reorder PDF","Delete pages"].includes(tool)){
+   let ids=parse($("pages").value,all.length);
+   if(tool==="Delete pages")ids=all.filter(i=>!ids.includes(i));
+   if(!ids.length)throw Error("Keep at least one page.");
+   await copy(src,ids);
+  }else if(tool==="N-up"||tool==="Resize PDF"){
+   const n=tool==="N-up"?+$("n").value:1;
+   let [w,h]=sizes[n===1?$("size").value:"A4"];
+   if(n===2)[w,h]=[h,w];
+   const cols=n===1?1:2,rows=n===4?2:1,cw=w/cols,ch=h/rows;
+   const pages=await out.embedPdf(src,all);
+   let sheet;
+   pages.forEach((p,i)=>{
+    const k=i%n;if(!k)sheet=out.addPage([w,h]);
+    const s=Math.min(cw/p.width,ch/p.height);
+    sheet.drawPage(p,{xScale:s,yScale:s,x:(k%cols)*cw+(cw-p.width*s)/2,y:h-(Math.floor(k/cols)+1)*ch+(ch-p.height*s)/2});
+   });
+  }else{
+   out=src;
+   const font=tool==="Page numbers"&&await out.embedFont(StandardFonts.Helvetica);
+   out.getPages().forEach((p,i)=>{
+    if(tool==="Rotate PDF")p.setRotation(degrees((p.getRotation().angle+ +$("deg").value)%360));
+    if(tool==="Crop PDF"){
+     const m=$("mm").value*72/25.4,c=p.getCropBox();
+     if(m<0||2*m>=Math.min(c.width,c.height))throw Error("Use a smaller margin.");
+     p.setCropBox(c.x+m,c.y+m,c.width-2*m,c.height-2*m);
+    }
+    if(font){const c=p.getCropBox();p.drawText(String(i+1),{x:c.x+c.width/2-4,y:c.y+20,size:11,font})}
+   });
+  }
+ }
+ const url=URL.createObjectURL(new Blob([await out.save()],{type:"application/pdf"}));
+ const a=Object.assign(document.createElement("a"),{href:url,download:"pdfresizer.pdf"});
+ a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
+}
+$("go").onclick=async()=>{
+ $("go").disabled=true;$("msg").textContent="Working…";
+ try{await run();$("msg").textContent="Done. Check your downloads."}
+ catch(e){$("msg").textContent="Couldn’t finish: "+e.message}
+ $("go").disabled=false;
+};
+show(tool);
+</script>
+</body>
+</html>
